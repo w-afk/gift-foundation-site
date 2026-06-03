@@ -74,53 +74,53 @@
   .nav-cta:hover{background:var(--green-900);transform:translateY(-1px);box-shadow:0 10px 24px -8px rgba(28,58,38,0.5)}
   .menu-toggle{display:none;background:none;border:none;cursor:pointer;font-size:1.4rem;color:var(--green-900)}
 
-  /* HERO */
-  .hero{position:relative;padding:90px 0 110px;overflow:hidden}
-  .hero::before{
-    content:"";position:absolute;inset:0;
-    background:
-      radial-gradient(circle at 85% 20%, rgba(194,163,90,0.12), transparent 55%),
-      radial-gradient(circle at 10% 90%, rgba(46,98,64,0.10), transparent 55%);
-    pointer-events:none;
+  /* HERO — full-width banner */
+  .hero{
+    position:relative;min-height:88vh;display:flex;align-items:flex-end;
+    overflow:hidden;color:#fff;isolation:isolate;
   }
-  .hero-grid{display:grid;grid-template-columns:1.1fr 0.9fr;gap:70px;align-items:center;position:relative}
-  .hero h1{margin-bottom:24px}
-  .hero h1 em{font-style:italic;color:var(--gold-dark);font-weight:500}
-  .hero p.lede{font-size:1.18rem;max-width:540px;margin-bottom:36px;color:var(--ink-soft)}
+  .hero-bg{
+    position:absolute;inset:0;z-index:-2;
+    background-image:url('group-photo.jpg');
+    background-size:cover;
+    background-position:center 30%;
+  }
+  .hero-bg-fallback{
+    position:absolute;inset:0;z-index:-2;
+    background:
+      radial-gradient(circle at 30% 30%, rgba(194,163,90,0.35), transparent 55%),
+      linear-gradient(135deg, var(--green-700), var(--green-900));
+  }
+  .hero::before{
+    content:"";position:absolute;inset:0;z-index:-1;
+    background:
+      linear-gradient(180deg, rgba(28,58,38,0.55) 0%, rgba(28,58,38,0.25) 35%, rgba(28,58,38,0.85) 100%),
+      linear-gradient(90deg, rgba(28,58,38,0.55) 0%, rgba(28,58,38,0.15) 60%, transparent 100%);
+  }
+  .hero-inner{
+    padding:120px 0 90px;width:100%;position:relative;
+  }
+  .hero h1{margin-bottom:24px;color:#fff;max-width:880px;font-size:clamp(2.6rem,5.6vw,5rem)}
+  .hero h1 em{font-style:italic;color:var(--gold);font-weight:500}
+  .hero .eyebrow{color:var(--gold);margin-bottom:18px}
+  .hero p.lede{font-size:1.2rem;max-width:620px;margin-bottom:38px;color:#e8ece6;line-height:1.55}
   .hero-cta{display:flex;gap:14px;flex-wrap:wrap}
   .btn{display:inline-flex;align-items:center;gap:10px;padding:14px 28px;border-radius:999px;font-weight:600;font-size:0.95rem;transition:all .25s;border:none;cursor:pointer}
-  .btn-primary{background:var(--green-800);color:#fff}
-  .btn-primary:hover{background:var(--green-900);transform:translateY(-2px);box-shadow:0 14px 30px -10px rgba(28,58,38,0.45)}
-  .btn-ghost{background:transparent;color:var(--green-900);border:1.5px solid var(--green-800)}
-  .btn-ghost:hover{background:var(--green-800);color:#fff}
+  .btn-primary{background:var(--gold);color:var(--ink)}
+  .btn-primary:hover{background:#d4b46e;transform:translateY(-2px);box-shadow:0 14px 30px -10px rgba(194,163,90,0.55)}
+  .btn-ghost{background:rgba(255,255,255,0.08);color:#fff;border:1.5px solid rgba(255,255,255,0.6);backdrop-filter:blur(8px)}
+  .btn-ghost:hover{background:#fff;color:var(--green-900);border-color:#fff}
   .arrow{transition:transform .25s}
   .btn:hover .arrow{transform:translateX(4px)}
-
-  .hero-visual{position:relative;aspect-ratio:1/1;max-width:480px;margin-left:auto}
-  .hero-visual .frame{
-    position:absolute;inset:0;
-    background:linear-gradient(135deg,var(--green-100) 0%,#fff 100%);
-    border-radius:28px;
-    box-shadow:var(--shadow);
-    overflow:hidden;
+  .hero-badge{
+    display:inline-flex;align-items:center;gap:12px;margin-top:48px;
+    background:rgba(255,255,255,0.08);backdrop-filter:blur(14px);
+    border:1px solid rgba(255,255,255,0.15);
+    padding:14px 22px;border-radius:999px;
   }
-  .hero-visual .frame img{width:100%;height:100%;object-fit:cover;object-position:center}
-  .hero-visual .frame-fallback{
-    display:flex;align-items:center;justify-content:center;width:100%;height:100%;
-    background:
-      radial-gradient(circle at 30% 30%, rgba(194,163,90,0.25), transparent 60%),
-      linear-gradient(135deg, var(--green-700) 0%, var(--green-900) 100%);
-  }
-  .hero-visual .frame-fallback img{width:55%;height:auto;filter:drop-shadow(0 12px 30px rgba(0,0,0,0.3))}
-  .hero-visual .badge{
-    position:absolute;bottom:-28px;left:-28px;
-    background:#fff;padding:20px 26px;border-radius:18px;
-    box-shadow:0 16px 40px -12px rgba(28,58,38,0.25);
-    display:flex;align-items:center;gap:14px;
-  }
-  .hero-visual .badge .dot{width:10px;height:10px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 4px rgba(194,163,90,0.2)}
-  .hero-visual .badge .txt{font-size:0.82rem;line-height:1.3;color:var(--ink-soft)}
-  .hero-visual .badge .txt strong{color:var(--green-900);display:block;font-weight:600;font-family:'Cormorant Garamond',serif;font-size:1.05rem}
+  .hero-badge .dot{width:8px;height:8px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 4px rgba(194,163,90,0.25)}
+  .hero-badge span{font-size:0.88rem;color:#fff;font-weight:500;letter-spacing:0.02em}
+  .hero-badge strong{color:var(--gold);font-weight:700}
 
   /* MARQUEE STATS */
   .stats-strip{
@@ -318,9 +318,9 @@
 
   /* RESPONSIVE */
   @media (max-width:960px){
-    .hero{padding:60px 0 80px}
-    .hero-grid,.mission-grid,.impact-grid,.donate-grid,.footer-grid{grid-template-columns:1fr;gap:50px}
-    .hero-visual{max-width:380px;margin:0 auto}
+    .hero{min-height:78vh}
+    .hero-inner{padding:100px 0 70px}
+    .mission-grid,.impact-grid,.donate-grid,.footer-grid{grid-template-columns:1fr;gap:50px}
     .pillars-grid,.goals-grid{grid-template-columns:1fr 1fr;gap:18px}
     .stats-row{grid-template-columns:1fr 1fr;gap:24px}
     nav ul{display:none;position:absolute;top:100%;left:0;right:0;background:var(--cream);flex-direction:column;padding:20px 28px;gap:0;border-top:1px solid var(--line);box-shadow:0 14px 30px -10px rgba(0,0,0,0.1)}
@@ -334,7 +334,8 @@
     .pillars-grid,.goals-grid{grid-template-columns:1fr}
     .stats-row{grid-template-columns:1fr 1fr;gap:18px}
     .stat .num{font-size:2.2rem}
-    .hero-visual .badge{left:0;bottom:-20px;padding:14px 18px}
+    .hero-badge{margin-top:36px;padding:12px 18px}
+    .hero p.lede{font-size:1.05rem}
     .container{padding:0 20px}
     .nav-inner{padding:14px 20px}
     .brand-text{font-size:1.05rem}
@@ -367,8 +368,10 @@
 
 <!-- HERO -->
 <section class="hero" id="top">
-  <div class="container hero-grid">
-    <div>
+  <div class="hero-bg-fallback"></div>
+  <div class="hero-bg" role="img" aria-label="The Gift Foundation team with children at a partner home"></div>
+  <div class="hero-inner">
+    <div class="container">
       <span class="eyebrow">A Tech-Driven Mandate for South Africa</span>
       <h1>Cultivating human and <em>digital assets</em> for the next generation.</h1>
       <p class="lede">We leapfrog outdated systems and harness the Fourth Industrial Revolution to turn South Africa's demographic challenge into its greatest economic resource — where every individual has the technology, capacity and dignity to thrive.</p>
@@ -376,14 +379,9 @@
         <a href="#donate" class="btn btn-primary">Support the Mission <span class="arrow">→</span></a>
         <a href="#pillars" class="btn btn-ghost">Explore Our Work</a>
       </div>
-    </div>
-    <div class="hero-visual">
-      <div class="frame">
-        <img src="group-photo.jpg" alt="The Gift Foundation team on the ground" onerror="this.parentNode.classList.add('frame-fallback');this.outerHTML='<img src=&quot;logo.png&quot; alt=&quot;The Gift Foundation logo&quot;/>'" />
-      </div>
-      <div class="badge">
+      <div class="hero-badge">
         <span class="dot"></span>
-        <div class="txt"><strong>5,000 Destinies</strong>by 2030 — and counting</div>
+        <span><strong>5,000 Destinies</strong> &nbsp;by 2030 — and counting</span>
       </div>
     </div>
   </div>
